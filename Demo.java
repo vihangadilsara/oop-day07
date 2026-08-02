@@ -1,26 +1,55 @@
-class A{
-	int a;
-	public void printA(){
-		System.out.println("print a : "+a);
+import java.util.*;
+class Alarm{
+	public void operateAlarm(int waterLevel){
+		System.out.println(waterLevel>=50 ? "Alarm ON":"Alarm OFF");
 	}
 }
-class B extends A{ 
-	int b;
-	public void printB(){
-		System.out.println("print b : "+b);
-	}
-	public void printAB(){
-		System.out.println("print a : "+a); //Legal ?
-		System.out.println("print b : "+b);
+class Display{
+	public void display(int waterLevel){
+		System.out.println("WaterLevel : "+waterLevel);
 	}
 }
-class Demo{
+class SMSSender{
+	public void send(int waterLevel){
+		System.out.println("Sending water level : "+waterLevel);
+	}
+}
+class ControlRoom{
+	private Alarm alarm;
+	private Display display;
+	private SMSSender smsSender;
+	private int waterLevel;
+	
+	public void addAlarm(Alarm alarm){
+		this.alarm=alarm;
+	}
+	public void addDisplay(Display display){
+		this.display=display;
+	}
+	public void addSMSSender(SMSSender smsSender){
+		this.smsSender=smsSender;
+	}
+	public void setWaterLevel(int waterLevel){
+		if(this.waterLevel!=waterLevel){
+			this.waterLevel=waterLevel;
+		}
+		alarm.operateAlarm(waterLevel);
+		display.display(waterLevel);
+		smsSender.send(waterLevel);
+	}
+}
+class Demo{	
 	public static void main(String args[]){
-		A a1=new B(); //Legal
-		a1.a=100;
-		a1.printA();
-		//a1.b=200; //Illegal
-		//a1.printB(); //Illegal
-		//B b1=new A(); //Illegal
+		ControlRoom controlRoom=new ControlRoom();
+		controlRoom.addAlarm(new Alarm());
+		controlRoom.addDisplay(new Display());
+		controlRoom.addSMSSender(new SMSSender());
+		
+		Random r=new Random();
+		while(true){
+			int waterLevel=r.nextInt(101); //0 to 100
+			controlRoom.setWaterLevel(waterLevel);
+			try{Thread.sleep(1000);}catch(Exception ex){}
+		}	
 	}
 }
