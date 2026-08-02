@@ -1,55 +1,66 @@
 import java.util.*;
-class Alarm{
+class WaterLevelObserver{
+	public void update(int waterLevel){
+		
+	}
+}
+class Alarm extends WaterLevelObserver{
 	public void operateAlarm(int waterLevel){
 		System.out.println(waterLevel>=50 ? "Alarm ON":"Alarm OFF");
 	}
 }
-class Display{
+class Display extends WaterLevelObserver{
 	public void display(int waterLevel){
 		System.out.println("WaterLevel : "+waterLevel);
 	}
 }
-class SMSSender{
+class SMSSender extends WaterLevelObserver{
 	public void send(int waterLevel){
 		System.out.println("Sending water level : "+waterLevel);
 	}
 }
 class ControlRoom{
-	private Alarm alarm;
-	private Display display;
-	private SMSSender smsSender;
+	private WaterLevelObserver[] observerArray=new WaterLevelObserver[0]; 
+	
 	private int waterLevel;
 	
-	public void addAlarm(Alarm alarm){
-		this.alarm=alarm;
+	public void addWaterLevelObserver(WaterLevelObserver ob){
+		extendsArray();
+		observerArray[observerArray.length-1]=ob;
 	}
-	public void addDisplay(Display display){
-		this.display=display;
+	private void extendsArray(){
+		WaterLevelObserver[] tempObserverArray=new WaterLevelObserver[observerArray.length+1];
+		for (int i = 0; i < observerArray.length; i++){
+			tempObserverArray[i]=observerArray[i]; 
+		}
+		observerArray=tempObserverArray;
+		
 	}
-	public void addSMSSender(SMSSender smsSender){
-		this.smsSender=smsSender;
-	}
+	
 	public void setWaterLevel(int waterLevel){
 		if(this.waterLevel!=waterLevel){
 			this.waterLevel=waterLevel;
 		}
-		alarm.operateAlarm(waterLevel);
-		display.display(waterLevel);
-		smsSender.send(waterLevel);
+		for(int i=0; i<observerArray.length; i++){
+			observerArray[i].update(waterLevel);
+		}
 	}
 }
+
+
 class Demo{	
 	public static void main(String args[]){
 		ControlRoom controlRoom=new ControlRoom();
-		controlRoom.addAlarm(new Alarm());
-		controlRoom.addDisplay(new Display());
-		controlRoom.addSMSSender(new SMSSender());
+		controlRoom.addWaterLevelObserver(new Alarm());
+		controlRoom.addWaterLevelObserver(new Display());
+		controlRoom.addWaterLevelObserver(new SMSSender());
 		
 		Random r=new Random();
 		while(true){
 			int waterLevel=r.nextInt(101); //0 to 100
 			controlRoom.setWaterLevel(waterLevel);
 			try{Thread.sleep(1000);}catch(Exception ex){}
+			System.out.println();
 		}	
 	}
 }
