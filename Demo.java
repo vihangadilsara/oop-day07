@@ -1,20 +1,14 @@
-class A{
-	int a;
-	public void printA(){
-		System.out.println("print a : "+a);
-	}
+import javax.swing.*;
+class Calculator extends JFrame{
+	Calculator(){
+		setSize(300,300); //Legal ?
+		setTitle("Calculator"); //Legal ? 
+		setDefaultCloseOperation(EXIT_ON_CLOSE); //Legal ?
+	}	
 }
-class B extends A{ 
-	int b;
-	public void printB(){
-		System.out.println("print b : "+b);
-	}
-	public void printAB(){
-		System.out.println("print a : "+a);
-		System.out.println("print b : "+b);
-	}
-	public void callPrints(){
-		printA();
-		printB();
+class Demo{
+	public static void main(String args[]){
+		Calculator c1=new Calculator();
+		c1.setVisible(true);
 	}
 }
